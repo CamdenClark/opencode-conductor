@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpenCode Conductor</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        body { font-family: system-ui; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, button { padding: 8px 12px; font-size: 14px; }
+        button { background: #007acc; color: white; border: none; cursor: pointer; }
+        button:hover { background: #005a99; }
+        .repo-list { margin-top: 20px; }
+        .repo-item { padding: 10px; border: 1px solid #ddd; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>OpenCode Conductor</h1>
+    
+    <form hx-post="/repositories" hx-target="#repos">
+        <div class="form-group">
+            <label for="repoPath">Select Repository Directory:</label>
+            <input type="file" name="repoPath" webkitdirectory directory required />
+        </div>
+        
+        <button type="submit">Add Repository</button>
+    </form>
+    
+    <div id="repos" class="repo-list">
+        <div hx-get="/repositories" hx-trigger="load">Loading repositories...</div>
+    </div>
+    
+
+</body>
+</html>

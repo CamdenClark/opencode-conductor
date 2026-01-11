@@ -1,0 +1,14 @@
+node_modules/
+bun.lockb
+*.db
+.env
+.env.local
+.env.*
+dist/
+build/
+.DS_Store
+*.log
+coverage/
+.nyc_output/
+.vscode/
+.idea/
